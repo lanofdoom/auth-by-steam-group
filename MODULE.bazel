@@ -1,0 +1,19 @@
+module(
+    name = "auth_by_steam_group",
+    version = "3.0.2",
+)
+
+bazel_dep(name = "platforms", version = "1.1.0")
+
+bazel_dep(name = "rules_sourcemod")
+git_override(
+    module_name = "rules_sourcemod",
+    commit = "23247187a6cc0f13a8ce2466ea102a544c8aaf37",
+    remote = "https://github.com/kleinpa/rules_sourcemod.git",
+)
+
+register_toolchains("@rules_sourcemod//linux:all")
+
+sourcemod_dev = use_extension("@rules_sourcemod//:extensions.bzl", "sourcemod", dev_dependency = True)
+sourcemod_dev.windows_cross_toolchain(accept_license = True)
+use_repo(sourcemod_dev, "llvm_toolchain_windows_x86_32")

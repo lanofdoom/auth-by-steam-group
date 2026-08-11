@@ -1,0 +1,18 @@
+load("@rules_sourcemod//:defs.bzl", "sourcemod_addon", "sourcemod_tar")
+
+sourcemod_addon(
+    name = "auth_by_steam_group",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//extension:auth_by_steam_group",
+        "//plugin:auth_by_steam_group",
+    ],
+)
+
+# Release archive.
+sourcemod_tar(
+    name = "auth_by_steam_group_tar",
+    srcs = [":auth_by_steam_group"],
+    compress = "gzip",
+    out = "auth_by_steam_group.tar.gz",
+)
